@@ -50,6 +50,10 @@ banner "CDK synth — PortfolioDns app (bin/dns.ts)"
 (cd infra && npx cdk synth --app "npx tsx bin/dns.ts" >/dev/null)
 echo "PortfolioDns: synth OK"
 
+banner "CDK synth — ThreecommaSite app (bin/threecomma-site.ts)"
+(cd infra && npx cdk synth --app "npx tsx bin/threecomma-site.ts" >/dev/null)
+echo "ThreecommaSite: synth OK"
+
 # ---- parse counts for the summary (best-effort; never fails the gate) ----
 nth_vitest_count() {
   # $1 = log file, $2 = 1-based occurrence of a "  Tests  N passed" summary line
@@ -75,4 +79,5 @@ echo "  build (web/out)          : OK"
 echo "  e2e tests (web)          : ${E2E_COUNT:-unknown} passed"
 echo "  cdk synth PortfolioSite  : OK"
 echo "  cdk synth PortfolioDns   : OK"
+echo "  cdk synth ThreecommaSite : OK"
 echo "==================================================="

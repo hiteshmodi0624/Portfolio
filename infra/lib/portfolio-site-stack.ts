@@ -7,6 +7,21 @@ import * as targets from 'aws-cdk-lib/aws-route53-targets'
 import * as s3 from 'aws-cdk-lib/aws-s3'
 import type { Construct } from 'constructs'
 
+// Static export uses trailing-slash directory URLs: /x/ -> /x/index.html.
+// Shared with ThreecommaSiteStack.
+export const INDEX_REWRITE_CODE = [
+  'function handler(event) {',
+  '  var request = event.request;',
+  '  var uri = request.uri;',
+  "  if (uri.endsWith('/')) {",
+  "    request.uri = uri + 'index.html';",
+  "  } else if (!uri.split('/').pop().includes('.')) {",
+  "    request.uri = uri + '/index.html';",
+  '  }',
+  '  return request;',
+  '}',
+].join('\n')
+
 export interface PortfolioSiteStackProps extends cdk.StackProps {
   /** Apex domain, e.g. "hiteshmodi.in". Omit to serve on the CloudFront domain only. */
   domainName?: string
@@ -42,23 +57,9 @@ export class PortfolioSiteStack extends cdk.Stack {
       enableAcceptEncodingBrotli: true,
     })
 
-    // Static export uses trailing-slash directory URLs: /x/ -> /x/index.html.
     const indexRewriteFunction = new cloudfront.Function(this, 'IndexRewriteFn', {
       runtime: cloudfront.FunctionRuntime.JS_2_0,
-      code: cloudfront.FunctionCode.fromInline(
-        [
-          'function handler(event) {',
-          '  var request = event.request;',
-          '  var uri = request.uri;',
-          "  if (uri.endsWith('/')) {",
-          "    request.uri = uri + 'index.html';",
-          "  } else if (!uri.split('/').pop().includes('.')) {",
-          "    request.uri = uri + '/index.html';",
-          '  }',
-          '  return request;',
-          '}',
-        ].join('\n'),
-      ),
+      code: cloudfront.FunctionCode.fromInline(INDEX_REWRITE_CODE),
     })
 
     let certificate: acm.ICertificate | undefined
