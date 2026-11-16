@@ -12,10 +12,11 @@
   "scripts": {
     "lint": "npm run lint -w web",
     "typecheck": "npm run typecheck -w web && npm run typecheck -w infra",
-    "test:unit": "npm run test:unit -w web && npm run test -w infra",
+    "test:unit": "npm run test:unit -w web && npm run test -w infra && node --test threecomma/test/*.test.mjs",
     "build": "npm run build -w web",
     "test:e2e": "npm run test:e2e -w web",
     "verify": "./scripts/verify-pre-deploy.sh",
-    "deploy:prod": "./scripts/deploy-prod.sh"
+    "deploy:prod": "./scripts/deploy-prod.sh",
+    "deploy:threecomma": "./scripts/deploy-threecomma.sh"
   }
 }
