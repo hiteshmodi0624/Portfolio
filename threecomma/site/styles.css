@@ -123,7 +123,7 @@ em { font-style: italic; }
 .hero-mark .mark-dot { animation: bar-in 1s var(--ease) .74s both, dot-pulse 4s ease-in-out 2s infinite; }
 @keyframes bar-in { from { transform: scaleX(0); opacity: 0; } }
 @keyframes dot-pulse { 50% { transform: translateX(6px); } }
-@media (max-width: 640px) { .hero-foot { grid-template-columns: 1fr; } .hero-mark { order: -1; } }
+@media (max-width: 640px) { .hero-foot { grid-template-columns: 1fr; padding-top: 24px; } .hero-mark { display: none; } .hero { padding-top: 40px; } .display { font-size: clamp(46px, 13vw, 64px); } }
 
 /* ---------- companies index ---------- */
 .index { padding: 24px 0 88px; }

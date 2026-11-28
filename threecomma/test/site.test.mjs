@@ -89,7 +89,8 @@ test('static assets referenced by the pages exist', () => {
 test('home: positions Threecomma as the parent company of AI-first products', () => {
   const html = read('index.html')
   // Owner 2026-11-28: a parent company of AI startups, Alphabet/Eternal-style, without saying it in those words.
-  assert.match(html, /family of AI-first products/i, 'says what Threecomma is')
+  assert.match(html, /home of Chalk, Quri and Extrack/, 'says what Threecomma is')
+  assert.match(html, /AI at its core/, 'says AI is central')
   // Owner 2026-11-28: say what we do, never what we don't — no "client work" / "agency" disclaimers.
   assert.doesNotMatch(html, /software studio|client work|agency|outsourc/i)
 })

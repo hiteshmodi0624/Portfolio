@@ -19,13 +19,13 @@ body { margin: 0; width: 1200px; height: 630px; background: #f5f2eb; color: #161
   padding: 72px 88px; box-sizing: border-box; display: flex; flex-direction: column; }
 .row { display: flex; align-items: center; gap: 18px; }
 .word { font-size: 40px; font-weight: 600; letter-spacing: -2px; }
-h1 { font: 400 112px/.95 S, serif; letter-spacing: -2px; margin: auto 0 0; }
+h1 { font: 400 92px/.98 S, serif; letter-spacing: -2px; margin: auto 0 0; }
 h1 em { color: #e8572a; }
 .foot { margin-top: 40px; padding-top: 22px; border-top: 1px solid #ddd7c9; display: flex; justify-content: space-between;
   font-size: 22px; color: #5d5a51; }
 </style></head><body>
 <div class="row"><svg width="60" height="48" viewBox="${mark[1]}" style="color:#16150f">${mark[2]}</svg><div class="word">threecomma</div></div>
-<h1>Building <em>AI-first</em><br>companies.</h1>
+<h1>Making everyday life simpler,<br>one <em>company</em> at a time.</h1>
 <div class="foot"><span>Chalk · Quri · Extrack</span><span>Guwahati, India</span></div>
 </body></html>`
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {})
