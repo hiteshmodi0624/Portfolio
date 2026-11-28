@@ -3,59 +3,366 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Threecomma — independent software studio, Guwahati</title>
-<meta name="description" content="Threecomma is an independent software studio in Guwahati, India, that builds consumer apps: Chalk, Quri and Extrack.">
+<title>Threecomma — home of Chalk, Quri and Extrack</title>
+<meta name="description" content="Threecomma builds AI-first companies from Guwahati, India: Chalk for the gym floor, Quri for startup founders and Extrack for personal money. Founded by Hitesh Modi.">
 <link rel="canonical" href="https://threecomma.in/">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f2eb">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Threecomma">
-<meta property="og:title" content="Threecomma — independent software studio, Guwahati">
-<meta property="og:description" content="Threecomma is an independent software studio in Guwahati, India, that builds consumer apps: Chalk, Quri and Extrack.">
+<meta property="og:title" content="Threecomma — home of Chalk, Quri and Extrack">
+<meta property="og:description" content="Chalk, Quri and Extrack: AI-first products started, built and run by Threecomma in Guwahati, India.">
 <meta property="og:url" content="https://threecomma.in/">
 <meta property="og:image" content="https://threecomma.in/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Threecomma — software studio, Guwahati, India">
+<meta property="og:image:alt" content="Threecomma — home of Chalk, Quri and Extrack">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Threecomma","url":"https://threecomma.in/","email":"hello@threecomma.in","logo":"https://threecomma.in/og.png","address":{"@type":"PostalAddress","addressLocality":"Guwahati","addressRegion":"Assam","addressCountry":"IN"}}
+{"@context":"https://schema.org","@type":"Organization","name":"Threecomma","url":"https://threecomma.in/","email":"hello@threecomma.in","logo":"https://threecomma.in/icon.svg","description":"Threecomma builds AI-first products, each meant to grow into a company of its own: Chalk, Quri and Extrack.","founder":{"@type":"Person","name":"Hitesh Modi","jobTitle":"Founder"},"address":{"@type":"PostalAddress","addressLocality":"Guwahati","addressRegion":"Assam","addressCountry":"IN"}}
 </script>
 </head>
 <body>
-<header><a class="brand" href="/">Three<span>comma</span></a></header>
-<main>
-  <h1>Threecomma</h1>
-  <p class="lede">An independent software studio in Guwahati, India, that builds consumer apps.</p>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="tc-mark" viewBox="0 0 100 80">
+      <rect class="mark-bar b1" x="4" y="6" width="84" height="16" rx="8" fill="currentColor"/>
+      <rect class="mark-bar b2" x="4" y="32" width="48" height="16" rx="8" fill="currentColor"/>
+      <rect class="mark-dot" x="4" y="58" width="20" height="16" rx="8" fill="#e8572a"/>
+    </symbol>
+    <symbol id="logo-chalk" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="24" fill="#0a0b0d"/>
+      <g stroke="#d7ff2e" stroke-width="9" stroke-linecap="round" transform="translate(14 14) scale(.72)">
+        <path d="M13.5 14V86M37.8 14V86M62.1 14V86M86.4 14V86M5.5 90L94.5 10"/>
+      </g>
+    </symbol>
+    <symbol id="logo-quri" viewBox="0 0 100 100">
+      <rect x="0" y="0" width="100" height="100" rx="24" fill="#1f6f5c"/>
+      <circle cx="50" cy="50" r="9" fill="#f6f2ea"/>
+      <ellipse cx="50" cy="50" rx="30" ry="30" fill="none" stroke="#f6f2ea" stroke-width="4.5" stroke-dasharray="150 18" transform="rotate(-30 50 50)"/>
+      <circle cx="76" cy="38" r="7" fill="#f6f2ea"/>
+    </symbol>
+    <symbol id="logo-extrack" viewBox="0 0 36 36">
+      <linearGradient id="extrack-amber" x1="6" y1="6" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+      <rect width="36" height="36" rx="8.6" fill="url(#extrack-amber)"/>
+      <path fill="#09090b" d="M11 9.5V26.5h14.5v-3.3H14.8v-4.7h7.7v-3.3h-7.7v-2.4h10.7v-3.3H11z"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2l2.1 6.4L20.5 10l-6.4 2.1L12 18.5l-2.1-6.4L3.5 10l6.4-1.6z"/></symbol>
+  </defs>
+</svg>
 
-  <h2>Apps</h2>
-  <ul class="apps">
-    <li>
-      <div class="app-name"><a href="https://liftwithchalk.com">Chalk</a></div>
-      <p class="app-desc">A gym workout tracker. Log your sets, even with no signal, and follow the plan your trainer sets.</p>
-    </li>
-    <li>
-      <div class="app-name">Quri</div>
-      <p class="app-desc">An AI analyst for small startup teams. It watches the tools a startup already runs, answers questions in chat and alerts the founder when a number changes.</p>
-    </li>
-    <li>
-      <div class="app-name"><a href="https://www.myextrack.com">Extrack</a></div>
-      <p class="app-desc">A double-entry personal finance tracker: transactions, accounts and budget categories, with balances computed for you.</p>
-    </li>
-  </ul>
+<a class="skip" href="#main">Skip to content</a>
 
-  <h2>Contact</h2>
-  <dl>
-    <dt>Email</dt><dd><a href="mailto:hello@threecomma.in">hello@threecomma.in</a></dd>
-    <dt>Location</dt><dd>Guwahati, Assam, India</dd>
-  </dl>
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Threecomma home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#tc-mark"/></svg>
+      <span class="wordmark">threecomma</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#companies">Companies</a>
+      <a href="#letter">Founder</a>
+      <a href="#approach">Approach</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker hero-kicker"><span class="live-dot"></span>Threecomma · Guwahati, India</p>
+      <h1 class="display">
+        <span class="line"><span>Making everyday</span></span>
+        <span class="line"><span>life simpler, one</span></span>
+        <span class="line"><span><em>company</em> at a time.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="lede">Threecomma is the home of Chalk, Quri and Extrack. Each one started with a problem we kept running into — at the gym, in a young business, with our own money. We build every one with AI at its core, and give it room to grow into a company of its own.</p>
+        <div class="hero-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 80"><use href="#tc-mark"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPANIES INDEX -->
+  <section class="index" id="companies" aria-labelledby="companies-h">
+    <div class="wrap">
+      <div class="index-head">
+        <h2 class="kicker" id="companies-h">Our companies</h2>
+        <span class="kicker muted">03</span>
+      </div>
+      <ol class="co-list">
+        <li class="co" style="--accent: var(--chalk-ink)">
+          <a href="#chalk">
+            <svg class="co-logo" aria-hidden="true"><use href="#logo-chalk"/></svg>
+            <span class="co-name">Chalk</span>
+            <span class="co-desc">A gym log that works even in a basement with no signal, and a coach for every rep.</span>
+            <span class="co-meta">Fitness · Android</span>
+            <span class="co-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="co" style="--accent: var(--quri-ink)">
+          <a href="#quri">
+            <svg class="co-logo" aria-hidden="true"><use href="#logo-quri"/></svg>
+            <span class="co-name">Quri</span>
+            <span class="co-desc">Ask how your startup is doing in plain English, and hear about it first when something changes.</span>
+            <span class="co-meta">Startups · Web</span>
+            <span class="co-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="co" style="--accent: var(--extrack-ink)">
+          <a href="#extrack">
+            <svg class="co-logo" aria-hidden="true"><use href="#logo-extrack"/></svg>
+            <span class="co-name">Extrack</span>
+            <span class="co-desc">Keep proper track of your money — splits, loans, budgets — without ever linking your bank.</span>
+            <span class="co-meta">Personal finance · Web</span>
+            <span class="co-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Offline-first set logging</span><i></i><span>948-exercise library</span><i></i><span>3D movement coach</span><i></i><span>AI coach chat</span><i></i><span>Ask your metrics in plain English</span><i></i><span>Proactive anomaly alerts</span><i></i><span>Competitor ad intelligence</span><i></i><span>MCP for AI agents</span><i></i><span>Double-entry ledger</span><i></i><span>Splits and lending</span><i></i><span>Budgets and forecasts</span><i></i><span>AI transaction capture</span><i></i>
+      <span>Offline-first set logging</span><i></i><span>948-exercise library</span><i></i><span>3D movement coach</span><i></i><span>AI coach chat</span><i></i><span>Ask your metrics in plain English</span><i></i><span>Proactive anomaly alerts</span><i></i><span>Competitor ad intelligence</span><i></i><span>MCP for AI agents</span><i></i><span>Double-entry ledger</span><i></i><span>Splits and lending</span><i></i><span>Budgets and forecasts</span><i></i><span>AI transaction capture</span><i></i>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <section class="letter" id="letter" aria-labelledby="letter-h">
+    <div class="wrap letter-row">
+      <figure class="letter-photo reveal">
+        <img src="/img/founder.jpg" width="840" height="1050" alt="Hitesh Modi, founder of Threecomma, sitting on a grassy hill" loading="lazy" decoding="async">
+        <figcaption>Hitesh Modi, Founder</figcaption>
+      </figure>
+      <div class="letter-copy">
+        <h2 class="kicker" id="letter-h">A note from our founder</h2>
+        <p class="letter-lead reveal">I started Threecomma to build the things I wished already existed.</p>
+        <p class="reveal">Each of our companies begins with one everyday problem: training well at the gym, knowing what is really going on inside a young business, keeping honest track of your own money. We give each one its own name and its own place in the world, and let it grow at its own pace.</p>
+        <p class="reveal">AI sits at the core of everything we make. It reads, drafts and explains, so people spend less time on busywork. The numbers that matter stay simple maths you can check, and you always have the final say.</p>
+        <p class="reveal">And the name? A billion is written with three commas. It is a reminder to make things simple enough for anyone to pick up, and good enough for a billion people to rely on.</p>
+        <p class="signature reveal">Hitesh Modi<span>Founder, Threecomma</span></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CHALK -->
+  <section class="product" id="chalk" style="--accent: var(--chalk-ink); --accent-soft: var(--chalk-soft)">
+    <div class="wrap">
+      <header class="product-head reveal">
+        <span class="product-num">01</span>
+        <svg class="product-logo" aria-hidden="true"><use href="#logo-chalk"/></svg>
+        <h2 class="product-name">Chalk</h2>
+        <span class="pill">Android first · early access</span>
+      </header>
+      <div class="product-row">
+        <div class="product-copy reveal">
+          <p class="product-tagline">Lift. Log. Never lose a rep.</p>
+          <p>Chalk is a workout tracker built for the whole gym floor — members, trainers and the gym itself. It saves every set on the phone the instant you tap, works in a basement with no signal, teaches each lift with a moving 3D athlete, and turns your history into a next step you can actually understand.</p>
+          <a class="btn btn-chalk" href="https://liftwithchalk.com">Visit liftwithchalk.com <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="mock reveal" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="ph-head"><span class="ph-title">Push day</span><span class="ph-chip"><i></i>Offline · saved</span></div>
+            <div class="ph-ex">Bench press</div>
+            <div class="set done"><b>1</b><span>60 kg × 8</span><em>✓</em></div>
+            <div class="set done"><b>2</b><span>62.5 kg × 8</span><em>✓</em></div>
+            <div class="set live"><b>3</b><span>62.5 kg × 8</span><em class="saving">Saved</em></div>
+            <div class="rest">
+              <div class="ring"><span>2:00</span></div>
+              <div><b>Rest</b><small>Next: set 4</small></div>
+            </div>
+            <div class="ph-cta">Finish set</div>
+          </div>
+          <div class="float-card fc-1"><span class="fc-k">Next time</span>You hit 3×8 at 62.5 kg — add 2.5 kg.</div>
+          <div class="float-card fc-2"><span class="fc-k">New record</span>Bench press · best set ever</div>
+        </div>
+      </div>
+
+      <ol class="features">
+        <li class="reveal"><span class="f-n">01</span><h3>Offline is the default</h3><p>Every set commits to the phone's storage before the screen says “saved”. No signal, no spinner, no lost sets — then it syncs when you're back above ground.</p></li>
+        <li class="reveal"><span class="f-n">02</span><h3>948 exercises</h3><p>A library of 948 exercises, each getting a coach's eye: setup, the rep, and the faults to watch for.</p></li>
+        <li class="reveal"><span class="f-n">03</span><h3>A 3D coach in every rep</h3><p>A moving athlete shows the setup, the rep and the common faults from any angle, with cues in your ear. <em class="soon">In development</em></p></li>
+        <li class="reveal"><span class="f-n">04</span><h3>Progress you can read</h3><p>Every suggestion is plain arithmetic you can check in one sentence, and every personal record is marked the moment you beat it.</p></li>
+        <li class="reveal"><span class="f-n">05</span><h3>Your body, mapped</h3><p>See what you trained this week, muscle by muscle, so the next session fills the gaps.</p></li>
+        <li class="reveal"><span class="f-n">06</span><h3>A plan from one sentence</h3><p>Say what you want to train and what hurts. Chalk builds the week — strength, upper body, knee-friendly, three days.</p></li>
+        <li class="reveal"><span class="f-n">07</span><h3>Guided sessions</h3><p>Warm-up to cool-down: a briefing before each lift, cues during it, and a cool-down at the end. <em class="soon">Planned</em></p></li>
+        <li class="reveal"><span class="f-n">08</span><h3>For trainers and gyms</h3><p>Trainers assign plans and see who is keeping up at a glance. Free for members and for gyms.</p></li>
+      </ol>
+
+      <aside class="ai-note reveal">
+        <span class="ai-badge"><svg aria-hidden="true"><use href="#spark"/></svg>AI in Chalk</span>
+        <p>An <strong>AI coach</strong> answers training and food questions in chat, and AI <strong>reads a plan request written in your own words</strong>. The numbers that matter are never left to a model: progression, one-rep max and nutrition targets are named formulas you can check. AI features ask for your consent once and run server-side under a hard monthly cost cap.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- QURI -->
+  <section class="product" id="quri" style="--accent: var(--quri-ink); --accent-soft: var(--quri-soft)">
+    <div class="wrap">
+      <header class="product-head reveal">
+        <span class="product-num">02</span>
+        <svg class="product-logo" aria-hidden="true"><use href="#logo-quri"/></svg>
+        <h2 class="product-name">Quri</h2>
+        <span class="pill">Coming soon</span>
+      </header>
+      <div class="product-row flip">
+        <div class="product-copy reveal">
+          <p class="product-tagline">The analyst your startup doesn't have yet.</p>
+          <p>Quri is an AI layer on top of the tools a startup already runs — PostHog, Razorpay, GA4, Meta, Clarity and Extrack. It reads the metrics around the clock, notices when a number moves, works out why across sources, and tells the founder where they already work. It isn't another dashboard: the answer is the interface.</p>
+          <div class="sources" aria-label="Data sources Quri connects to">
+            <span>PostHog</span><span>Razorpay</span><span>GA4</span><span>Meta</span><span>Clarity</span><span>Extrack</span>
+          </div>
+        </div>
+
+        <div class="mock reveal" aria-hidden="true">
+          <div class="chat">
+            <div class="chat-head"><svg><use href="#logo-quri"/></svg><b>Quri</b><span>watching 6 sources</span></div>
+            <div class="alert"><span class="alert-dot"></span><div><b>Signups below baseline</b><small>−31% vs the 14-day trend · since 14:20</small></div></div>
+            <div class="bubble me">Why did signups drop today?</div>
+            <div class="bubble bot">
+              <span class="typing"><i></i><i></i><i></i></span>
+              <span class="answer">The drop started when your top Meta ad set stopped spending at 14:20. Organic signups are flat. <small>Sources: PostHog signups · Meta Ads spend</small></span>
+            </div>
+            <div class="action"><span>Resume ad set “Launch – IN”?</span><b>Confirm</b></div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="features">
+        <li class="reveal"><span class="f-n">01</span><h3>Ask your metrics in plain English</h3><p>One question instead of five admin panels. Every answer names the metric, the number, the source and the window.</p></li>
+        <li class="reveal"><span class="f-n">02</span><h3>Proactive anomaly alerts</h3><p>A trailing-baseline detector watches each metric and alerts on Slack, email or Linear before a problem hurts.</p></li>
+        <li class="reveal"><span class="f-n">03</span><h3>Cross-source answers</h3><p>Quri connects a revenue dip to a paused campaign or a broken page, instead of showing you two charts to compare.</p></li>
+        <li class="reveal"><span class="f-n">04</span><h3>Guarded actions</h3><p>Quri can act — but only from an opt-in allow-list, after a person confirms, with every action written to an audit log.</p></li>
+        <li class="reveal"><span class="f-n">05</span><h3>Ad optimizer and competitor intelligence</h3><p>Spot wasted spend, see what competitors are running, and get alerted when their ads change.</p></li>
+        <li class="reveal"><span class="f-n">06</span><h3>Website and Instagram audit</h3><p>A plain-language review of your site and your Instagram presence, with the fixes ranked by impact.</p></li>
+        <li class="reveal"><span class="f-n">07</span><h3>Customer journey</h3><p>Follow how people move from first visit to paying customer, and where they drop off.</p></li>
+        <li class="reveal"><span class="f-n">08</span><h3>Trends and marketing advice</h3><p>Market trend discovery and proactive suggestions for what to try next, grounded in your own numbers.</p></li>
+        <li class="reveal"><span class="f-n">09</span><h3>Built for AI agents too</h3><p>A capability-gated MCP server lets Claude and other agents read your metrics — with roles that deny by default.</p></li>
+      </ol>
+
+      <aside class="ai-note reveal">
+        <span class="ai-badge"><svg aria-hidden="true"><use href="#spark"/></svg>AI in Quri</span>
+        <p>AI is the product. A language model <strong>answers questions about your metrics, explains why a number changed and drafts the next action</strong>, while anomaly detection and the numbers themselves come from plain statistics you can check. Quri never acts on its own: every write is opt-in, confirmed by a person and audited.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EXTRACK -->
+  <section class="product" id="extrack" style="--accent: var(--extrack-ink); --accent-soft: var(--extrack-soft)">
+    <div class="wrap">
+      <header class="product-head reveal">
+        <span class="product-num">03</span>
+        <svg class="product-logo" aria-hidden="true"><use href="#logo-extrack"/></svg>
+        <h2 class="product-name">Extrack</h2>
+        <span class="pill">Live on the web</span>
+      </header>
+      <div class="product-row">
+        <div class="product-copy reveal">
+          <p class="product-tagline">Real accounting for your own money — minus the busywork.</p>
+          <p>Extrack is a privacy-first personal finance app built on double-entry bookkeeping. No bank linking and no SMS scraping: you decide what goes in, and Extrack does the accounting — balances, splits, loans, credit-card cycles, budgets and forecasts, all computed for you.</p>
+          <a class="btn btn-extrack" href="https://www.myextrack.com">Visit myextrack.com <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="mock reveal" aria-hidden="true">
+          <div class="ledger">
+            <div class="capture"><span class="cap-text">Dinner ₹1,200, split equally with two friends</span><span class="caret"></span></div>
+            <div class="draft">
+              <div class="draft-top"><span class="fc-k">AI draft</span><span class="draft-amt">₹1,200</span></div>
+              <div class="draft-grid">
+                <span>Kind</span><b>Expense</b>
+                <span>Category</span><b><i class="sugg">Food &amp; dining</i></b>
+                <span>Split</span><b>3 ways · you lent ₹800</b>
+              </div>
+              <div class="draft-btn">Add to ledger</div>
+            </div>
+            <div class="rows">
+              <div class="row"><span class="r-ic r-in"></span><span>Salary</span><b class="pos">+₹85,000</b></div>
+              <div class="row"><span class="r-ic r-tr"></span><span>Card bill · HDFC</span><b>₹14,320</b></div>
+              <div class="row"><span class="r-ic r-ex"></span><span>Groceries</span><b class="neg">−₹2,140</b></div>
+            </div>
+            <div class="budget"><span>Food budget</span><div class="bar"><i></i></div><small>On track</small></div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="features">
+        <li class="reveal"><span class="f-n">01</span><h3>A true double-entry ledger</h3><p>Expense, income and transfer — every movement of money has a debit and a credit, and every balance is derived, never typed.</p></li>
+        <li class="reveal"><span class="f-n">02</span><h3>Every kind of account</h3><p>Banks, credit cards with statement and due dates, loans and investments, with a net-worth view across them all.</p></li>
+        <li class="reveal"><span class="f-n">03</span><h3>Splits and lending, built in</h3><p>Split equally, by amount, by percentage or by shares. Per-person balances show who owes whom, and settling up is one step.</p></li>
+        <li class="reveal"><span class="f-n">04</span><h3>Budgets with caps</h3><p>An overall monthly cap and per-category caps, each marked On track, Approaching cap or Over cap.</p></li>
+        <li class="reveal"><span class="f-n">05</span><h3>Planned and recurring</h3><p>Rent, EMIs and subscriptions as templates; each occurrence waits for your approval before it posts.</p></li>
+        <li class="reveal"><span class="f-n">06</span><h3>Twelve-month reports</h3><p>Five months back, this month and six ahead: posted against expected, with drill-downs by account, category and person.</p></li>
+        <li class="reveal"><span class="f-n">07</span><h3>Imports and backups</h3><p>Import CSVs and Indian bank statements, and export a full backup of your workspace whenever you like.</p></li>
+        <li class="reveal"><span class="f-n">08</span><h3>Family mode</h3><p>Children aged 8 to 17 get a ledger of their own, so good money habits start early. <em class="soon">Waitlist</em></p></li>
+      </ol>
+
+      <aside class="ai-note reveal">
+        <span class="ai-badge"><svg aria-hidden="true"><use href="#spark"/></svg>AI in Extrack</span>
+        <p>Type a sentence like “dinner ₹1,200, split with two friends” and AI <strong>turns it into a draft transaction</strong> with the category suggested. Connect Claude through <strong>Extrack's MCP server</strong> and it can stage drafts in an Automation inbox. AI only ever drafts: nothing reaches your ledger until you approve it, and every balance is still computed by plain arithmetic.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach" id="approach">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2 class="kicker">How we build</h2>
+        <p class="display-2">AI where it earns its place. <em>People in charge</em> everywhere else.</p>
+      </header>
+      <ol class="principles">
+        <li class="reveal"><span class="p-num">I</span><h3>Models suggest, people decide</h3><p>Quri's actions need a confirm. Extrack's AI drafts wait in an inbox. Chalk asks before its first AI chat.</p></li>
+        <li class="reveal"><span class="p-num">II</span><h3>Arithmetic you can check</h3><p>Progression, balances and anomaly baselines are named formulas, explainable in one sentence — never a black box.</p></li>
+        <li class="reveal"><span class="p-num">III</span><h3>Private and offline by default</h3><p>Chalk works with no signal. Extrack never links your bank. This site sets no cookies and runs no analytics.</p></li>
+      </ol>
+      <dl class="facts reveal">
+        <div><dt>Founded by</dt><dd>Hitesh Modi</dd></div>
+        <div><dt>Based in</dt><dd>Guwahati, Assam, India</dd></div>
+        <div><dt>Companies</dt><dd>Chalk · Quri · Extrack</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-row">
+      <p class="display-2 reveal">Say <em>hello.</em></p>
+      <div class="contact-copy reveal">
+        <p>Questions about one of our companies, partnerships or press — one inbox, read by the founder.</p>
+        <a class="btn btn-primary" href="mailto:hello@threecomma.in">hello@threecomma.in <span aria-hidden="true">→</span></a>
+        <p class="contact-loc">Guwahati, Assam, India</p>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>
-  <span>© 2026 Threecomma · Guwahati, Assam, India</span>
-  <a href="/privacy">Privacy</a>
-  <a href="mailto:hello@threecomma.in">hello@threecomma.in</a>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="/" aria-label="Threecomma home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#tc-mark"/></svg>
+      <span class="wordmark">threecomma</span>
+    </a>
+    <span class="foot-meta">© 2026 Threecomma · Guwahati, Assam, India</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/privacy">Privacy</a>
+      <a href="mailto:hello@threecomma.in">hello@threecomma.in</a>
+    </nav>
+  </div>
 </footer>
 </body>
 </html>

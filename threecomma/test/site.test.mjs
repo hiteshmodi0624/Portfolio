@@ -83,3 +83,54 @@ test('static assets referenced by the pages exist', () => {
     assert.ok(existsSync(join(SITE, f)), f)
   }
 })
+
+// 2026-11-28 redesign: Google Play's AI-track review checks the public site for the founder, the
+// AI usage, and that the business is not a dev shop or agency.
+test('home: positions Threecomma as the parent company of AI-first products', () => {
+  const html = read('index.html')
+  // Owner 2026-11-28: a parent company of AI startups, Alphabet/Eternal-style, without saying it in those words.
+  assert.match(html, /home of Chalk, Quri and Extrack/, 'says what Threecomma is')
+  assert.match(html, /AI at its core/, 'says AI is central')
+  // Owner 2026-11-28: say what we do, never what we don't — no "client work" / "agency" disclaimers.
+  assert.doesNotMatch(html, /software studio|client work|agency|outsourc/i)
+})
+
+test('home: names the founder on the page and in the JSON-LD', () => {
+  const html = read('index.html')
+  assert.ok(html.includes('Hitesh Modi'))
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+  assert.equal(ld.founder?.name, 'Hitesh Modi')
+})
+
+test('home: every product section says where it uses AI', () => {
+  const html = read('index.html')
+  for (const id of ['chalk', 'quri', 'extrack']) {
+    const m = html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))
+    assert.ok(m, `#${id} section`)
+    assert.match(m[0], /class="ai-note\b/, `#${id} has an AI note`)
+  }
+})
+
+test('every page carries the three-bar mark with its accent dot', () => {
+  for (const file of Object.values(PAGES).concat('404.html')) {
+    assert.match(read(file), /<symbol id="tc-mark"[\s\S]*?class="mark-dot"/, file)
+  }
+})
+
+test('styles: animations stand down under prefers-reduced-motion', () => {
+  assert.match(read('styles.css'), /@media \(prefers-reduced-motion: reduce\)/)
+})
+
+test('fonts referenced by the stylesheet ship with the site', () => {
+  for (const [, url] of read('styles.css').matchAll(/url\("?\/([^")]+\.(?:woff2|ttf))"?\)/g)) {
+    assert.ok(existsSync(join(SITE, url)), url)
+  }
+})
+
+test("every page: the logo references an in-page symbol", () => {
+  for (const file of Object.values(PAGES).concat("404.html")) {
+    const html = read(file)
+    assert.doesNotMatch(html, /<use href="\/#/, file)
+    assert.ok(html.includes("<symbol id=\"tc-mark\""), file)
+  }
+})
