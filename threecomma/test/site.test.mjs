@@ -134,3 +134,12 @@ test("every page: the logo references an in-page symbol", () => {
     assert.ok(html.includes("<symbol id=\"tc-mark\""), file)
   }
 })
+
+test('home: links the founder\'s LinkedIn and website, on the page and in the JSON-LD', () => {
+  const html = read('index.html')
+  const links = ['https://www.linkedin.com/in/hiteshmodi0624', 'https://hiteshmodi.in']
+  for (const url of links) assert.ok(html.includes(`href="${url}"`), url)
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+  assert.deepEqual(ld.founder.sameAs, links)
+  assert.equal(ld.founder.url, 'https://hiteshmodi.in')
+})
