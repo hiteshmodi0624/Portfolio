@@ -25,7 +25,7 @@ h1 em { color: #e8572a; }
   font-size: 22px; color: #5d5a51; }
 </style></head><body>
 <div class="row"><svg width="60" height="48" viewBox="${mark[1]}" style="color:#16150f">${mark[2]}</svg><div class="word">threecomma</div></div>
-<h1>A family of <em>AI-first</em><br>companies.</h1>
+<h1>Building <em>AI-first</em><br>companies.</h1>
 <div class="foot"><span>Chalk · Quri · Extrack</span><span>Guwahati, India</span></div>
 </body></html>`
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {})
