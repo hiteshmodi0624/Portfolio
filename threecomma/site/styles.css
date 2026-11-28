@@ -218,6 +218,7 @@ em { font-style: italic; }
 
 /* ---------- mocks (decorative, aria-hidden) ---------- */
 .mock { position: relative; display: grid; place-items: center; min-height: 480px; }
+.mock > * { max-width: 100%; min-width: 0; } /* the typing line must never widen a mock past the viewport */
 .mock::before { content: ""; position: absolute; inset: 6% 8%; border-radius: 32px; background: var(--paper-2); border: 1px solid var(--line); z-index: -1; }
 @keyframes bob { 50% { transform: translateY(-10px); } }
 @keyframes float { 50% { transform: translateY(-12px); } }
@@ -286,9 +287,9 @@ em { font-style: italic; }
 
 /* Extrack ledger (dark card on paper) */
 .ledger { width: min(100%, 400px); padding: 18px; border-radius: 24px; background: #111113; color: #f4f1ea; border: 1px solid #2a2a30; box-shadow: 0 50px 80px -36px rgb(22 21 15 / .6); animation: bob 7s ease-in-out infinite; font-size: 14px; }
-.capture { display: flex; align-items: center; padding: 12px 14px; border-radius: 14px; background: #1b1b20; border: 1px solid #34343c; font-family: var(--mono); font-size: 12.5px; overflow: hidden; white-space: nowrap; }
-.cap-text { display: inline-block; overflow: hidden; width: 0; animation: type 9s steps(46, end) infinite; }
-@keyframes type { 0% { width: 0; } 30%, 100% { width: 46ch; } }
+.capture { min-width: 0; display: flex; align-items: center; padding: 12px 14px; border-radius: 14px; background: #1b1b20; border: 1px solid #34343c; font-family: var(--mono); font-size: 12.5px; overflow: hidden; white-space: nowrap; }
+.cap-text { display: inline-block; overflow: hidden; width: 0; flex: 0 1 auto; min-width: 0; text-overflow: clip; animation: type 9s steps(37, end) infinite; }
+@keyframes type { 0% { width: 0; } 30%, 100% { width: min(37ch, 100%); } }
 .caret { width: 2px; height: 16px; background: var(--extrack); margin-left: 2px; animation: caret 1s steps(1) infinite; flex: none; }
 @keyframes caret { 50% { opacity: 0; } }
 .draft { margin: 12px 0; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, rgb(245 165 36 / .14), transparent 70%), #17171b; border: 1px solid rgb(245 165 36 / .35); animation: draft-in 9s var(--ease) infinite; }
