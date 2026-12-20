@@ -9,13 +9,13 @@ import { fileURLToPath } from 'node:url'
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..', 'site')
 const ORIGIN = 'https://threecomma.in'
 const read = (p) => readFileSync(join(SITE, p), 'utf8')
-const PAGES = { '/': 'index.html', '/privacy': 'privacy/index.html' }
+const PAGES = { '/': 'index.html', '/privacy': 'privacy/index.html', '/terms': 'terms/index.html' }
 
 for (const [path, file] of Object.entries(PAGES)) {
   test(`${path}: head carries title, description, canonical and og tags`, () => {
     const html = read(file)
     assert.match(html, /<html lang="en">/)
-    assert.match(html, /<title>[^<]*Threecomma[^<]*<\/title>/)
+    assert.match(html, /<title>[^<]*Beyond3Comma[^<]*<\/title>/)
     assert.match(html, /<meta name="description" content="[^"]{30,}"/)
     assert.ok(html.includes(`<link rel="canonical" href="${ORIGIN}${path}"`), 'canonical')
     for (const p of ['og:title', 'og:description', 'og:url', 'og:type', 'og:image']) {
@@ -45,7 +45,10 @@ test('home: Organization JSON-LD names the business, url, email and city', () =>
   assert.ok(m, 'JSON-LD present')
   const ld = JSON.parse(m[1])
   assert.equal(ld['@type'], 'Organization')
-  assert.equal(ld.name, 'Threecomma')
+  assert.equal(ld.name, 'Beyond3Comma')
+  assert.equal(ld.legalName, 'BeyondThreeComma Private Limited')
+  // Store and D-U-N-S records still say Threecomma, so the old name stays findable.
+  assert.ok(ld.alternateName.includes('Threecomma'))
   assert.equal(ld.url, `${ORIGIN}/`)
   assert.equal(ld.email, 'hello@threecomma.in')
   assert.equal(ld.address.addressLocality, 'Guwahati')
@@ -53,13 +56,17 @@ test('home: Organization JSON-LD names the business, url, email and city', () =>
   assert.equal(ld.address.streetAddress, undefined)
 })
 
-test('home: lists Chalk, Quri and Extrack; links only the apps whose URL answered 200', () => {
+test('home: shows Chalk and Extrack, linked; Quri is off the site', () => {
   const html = read('index.html')
-  for (const app of ['Chalk', 'Quri', 'Extrack']) assert.ok(html.includes(app), app)
   assert.ok(html.includes('href="https://liftwithchalk.com"'))
-  assert.ok(html.includes('href="https://www.myextrack.com"'))
-  // myquri.com did not answer on 2026-11-16: listed without a link.
-  assert.doesNotMatch(html, /href="https?:\/\/[^"]*quri/i)
+  assert.ok(html.includes('href="https://www.myextrack.com/landing"'))
+  for (const file of Object.values(PAGES).concat('404.html')) assert.doesNotMatch(read(file), /quri/i, file)
+})
+
+test('every page names the company in the footer', () => {
+  for (const file of Object.values(PAGES).concat('404.html')) {
+    assert.match(read(file), /© 2026 BeyondThreeComma Private Limited/, file)
+  }
 })
 
 test('privacy: says no cookies, no analytics, no personal data', () => {
@@ -79,20 +86,19 @@ test('sitemap.xml lists exactly the pages that exist', () => {
 })
 
 test('static assets referenced by the pages exist', () => {
-  for (const f of ['og.png', 'icon.svg', 'styles.css', '404.html']) {
+  for (const f of ['og.png', 'icon.svg', 'logo.svg', 'styles.css', '404.html']) {
     assert.ok(existsSync(join(SITE, f)), f)
   }
 })
 
 // 2026-11-28 redesign: Google Play's AI-track review checks the public site for the founder, the
 // AI usage, and that the business is not a dev shop or agency.
-test('home: positions Threecomma as the parent company of AI-first products', () => {
+test('home: positions the company as an AI-first product company that owns its products', () => {
   const html = read('index.html')
-  // Owner 2026-11-28: a parent company of AI startups, Alphabet/Eternal-style, without saying it in those words.
-  assert.match(html, /home of Chalk, Quri and Extrack/, 'says what Threecomma is')
-  assert.match(html, /AI at its core/, 'says AI is central')
-  // Owner 2026-11-28: say what we do, never what we don't — no "client work" / "agency" disclaimers.
-  assert.doesNotMatch(html, /software studio|client work|agency|outsourc/i)
+  assert.match(html, /AI-first product company/)
+  assert.match(html, /are our intellectual property/)
+  // Owner 2026-11-28: say what we do, never what we don't: no "client work" / "agency" disclaimers.
+  assert.doesNotMatch(html, /software studio|client work|for clients|agency|outsourc/i)
 })
 
 test('home: names the founder on the page and in the JSON-LD', () => {
@@ -104,16 +110,16 @@ test('home: names the founder on the page and in the JSON-LD', () => {
 
 test('home: every product section says where it uses AI', () => {
   const html = read('index.html')
-  for (const id of ['chalk', 'quri', 'extrack']) {
+  for (const id of ['chalk', 'extrack']) {
     const m = html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))
     assert.ok(m, `#${id} section`)
-    assert.match(m[0], /class="ai-note\b/, `#${id} has an AI note`)
+    assert.match(m[0], /\bAI\b/, `#${id} says where it uses AI`)
   }
 })
 
-test('every page carries the three-bar mark with its accent dot', () => {
+test('every page carries the logo, described for screen readers', () => {
   for (const file of Object.values(PAGES).concat('404.html')) {
-    assert.match(read(file), /<symbol id="tc-mark"[\s\S]*?class="mark-dot"/, file)
+    assert.ok(read(file).includes('<img src="/logo.svg" alt="Beyond3Comma"'), file)
   }
 })
 
@@ -124,14 +130,6 @@ test('styles: animations stand down under prefers-reduced-motion', () => {
 test('fonts referenced by the stylesheet ship with the site', () => {
   for (const [, url] of read('styles.css').matchAll(/url\("?\/([^")]+\.(?:woff2|ttf))"?\)/g)) {
     assert.ok(existsSync(join(SITE, url)), url)
-  }
-})
-
-test("every page: the logo references an in-page symbol", () => {
-  for (const file of Object.values(PAGES).concat("404.html")) {
-    const html = read(file)
-    assert.doesNotMatch(html, /<use href="\/#/, file)
-    assert.ok(html.includes("<symbol id=\"tc-mark\""), file)
   }
 })
 
