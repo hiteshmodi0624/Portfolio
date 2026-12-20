@@ -46,9 +46,7 @@ test('home: Organization JSON-LD names the business, url, email and city', () =>
   const ld = JSON.parse(m[1])
   assert.equal(ld['@type'], 'Organization')
   assert.equal(ld.name, 'Beyond3Comma')
-  assert.equal(ld.legalName, 'Threecomma')
-  // Store and D-U-N-S records still say Threecomma, so the old name stays findable.
-  assert.ok(ld.alternateName.includes('Threecomma'))
+  assert.equal(ld.legalName, 'BeyondThreeComma Private Limited')
   assert.equal(ld.url, `${ORIGIN}/`)
   assert.equal(ld.email, 'hello@threecomma.in')
   assert.equal(ld.address.addressLocality, 'Guwahati')
@@ -65,9 +63,9 @@ test('home: shows Chalk and Extrack, linked; Quri is off the site', () => {
 
 test('every page names the company in the footer', () => {
   for (const file of Object.values(PAGES).concat('404.html')) {
-    assert.match(read(file), /© 2026 Threecomma\./, file)
-    // BeyondThreeComma Private Limited goes on only once the incorporation certificate is issued.
-    assert.doesNotMatch(read(file), /Private Limited/, file)
+    assert.match(read(file), /© 2026 BeyondThreeComma Private Limited\./, file)
+    // Owner 2026-12-20: the old name never appears; only the domain and email still carry it.
+    assert.doesNotMatch(read(file).replace(/BeyondThreeComma/g, '').replace(/threecomma\.in/g, ''), /three ?comma(?!s)/i, file)
   }
 })
 
