@@ -46,7 +46,7 @@ test('home: Organization JSON-LD names the business, url, email and city', () =>
   const ld = JSON.parse(m[1])
   assert.equal(ld['@type'], 'Organization')
   assert.equal(ld.name, 'Beyond3Comma')
-  assert.equal(ld.legalName, 'BeyondThreeComma Private Limited')
+  assert.equal(ld.legalName, 'Threecomma')
   // Store and D-U-N-S records still say Threecomma, so the old name stays findable.
   assert.ok(ld.alternateName.includes('Threecomma'))
   assert.equal(ld.url, `${ORIGIN}/`)
@@ -65,7 +65,9 @@ test('home: shows Chalk and Extrack, linked; Quri is off the site', () => {
 
 test('every page names the company in the footer', () => {
   for (const file of Object.values(PAGES).concat('404.html')) {
-    assert.match(read(file), /© 2026 BeyondThreeComma Private Limited/, file)
+    assert.match(read(file), /© 2026 Threecomma\./, file)
+    // BeyondThreeComma Private Limited goes on only once the incorporation certificate is issued.
+    assert.doesNotMatch(read(file), /Private Limited/, file)
   }
 })
 
@@ -133,11 +135,12 @@ test('fonts referenced by the stylesheet ship with the site', () => {
   }
 })
 
-test('home: links the founder\'s LinkedIn and website, on the page and in the JSON-LD', () => {
+test("home: links the founder's LinkedIn, on the page and in the JSON-LD", () => {
   const html = read('index.html')
-  const links = ['https://www.linkedin.com/in/hiteshmodi0624', 'https://hiteshmodi.in']
-  for (const url of links) assert.ok(html.includes(`href="${url}"`), url)
+  const url = 'https://www.linkedin.com/in/hiteshmodi0624'
+  assert.ok(html.includes(`href="${url}"`))
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
-  assert.deepEqual(ld.founder.sameAs, links)
-  assert.equal(ld.founder.url, 'https://hiteshmodi.in')
+  assert.deepEqual(ld.founder.sameAs, [url])
+  // hiteshmodi.in lapsed on 2026-12-19 and is parked: link it again once it is renewed.
+  assert.doesNotMatch(html, /hiteshmodi\.in/)
 })

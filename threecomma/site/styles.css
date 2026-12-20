@@ -150,11 +150,15 @@ h1 { font-size: clamp(2.6rem, 5.5vw, 4.75rem); }
 .mail a:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
 
 /* Footer */
-.foot { background: var(--ink); color: #c3c8de; font-size: 1rem; }
-.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; padding-block: 2rem; }
-.legal { max-width: 36rem; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.foot nav a { min-height: 2.75rem; display: inline-flex; align-items: center; color: #fff; text-underline-offset: .3em; }
+.foot { background: var(--ink); color: #b9bfd8; font-size: 1.0625rem; }
+.foot .wrap { display: grid; grid-template-columns: 2fr 1fr 1.4fr .8fr; gap: 2.5rem 2rem; padding-block: clamp(3rem, 6vw, 4.5rem) 1.75rem; }
+.foot-brand img { width: 15rem; margin: -.6rem 0 0 -.8rem; }
+.foot-brand p { margin-top: .5rem; }
+.foot h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; line-height: 1.6; color: #b9bfd8; margin-bottom: .35rem; }
+.foot nav { display: flex; flex-direction: column; align-items: flex-start; }
+.foot nav a { min-height: 2.75rem; display: inline-flex; align-items: center; color: #fff; font-weight: 500; text-decoration: none; }
+.foot nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.legal { grid-column: 1 / -1; border-top: 1px solid #343a58; padding-top: 1.5rem; font-size: 1rem; }
 .foot :focus-visible { outline-color: #fff; }
 
 /* Privacy, terms, 404 */
@@ -167,6 +171,8 @@ h1 { font-size: clamp(2.6rem, 5.5vw, 4.75rem); }
 
 @media (max-width: 52rem) {
   .hero, .extrack, .name-copy, .company .wrap { grid-template-columns: minmax(0, 1fr); }
+  .foot .wrap { grid-template-columns: 1fr 1.5fr .8fr; }
+  .foot-brand { grid-column: 1 / -1; }
   .hero-copy { padding-block: 2rem 0; }
   .hero-art { min-height: 0; height: 27rem; }
   .three { width: 112%; left: 6%; }
@@ -176,6 +182,7 @@ h1 { font-size: clamp(2.6rem, 5.5vw, 4.75rem); }
 @media (max-width: 40rem) {
   .shots, .muscles, .founder { grid-template-columns: minmax(0, 1fr); }
   .founder > img { aspect-ratio: 1; }
+  .foot .wrap { grid-template-columns: 1fr 1.6fr; }
   body { font-size: 1.0625rem; }
   .top { flex-wrap: wrap; gap: 0; padding-bottom: 0; }
   .home img { width: 12rem; }
