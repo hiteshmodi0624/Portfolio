@@ -83,7 +83,7 @@ aws cloudfront create-invalidation --distribution-id "$DIST_ID" --paths "/*" \
   --query Invalidation.Id --output text
 
 banner "Health check"
-for url in "https://$CF_DOMAIN/" "https://$CF_DOMAIN/privacy"; do
+for url in "https://$CF_DOMAIN/" "https://$CF_DOMAIN/privacy" "https://$CF_DOMAIN/terms"; do
   echo "$url -> $(curl -s -o /dev/null -w '%{http_code}' "$url")"
 done
 echo ""
